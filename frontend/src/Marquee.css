@@ -1,0 +1,71 @@
+/* Marquee.css */
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    background: #111; /* Dark background */
+    padding: 2rem 0;
+    position: relative;
+  }
+  
+  /* Optional: Fade edges for a polished look */
+  .marquee-container::before,
+  .marquee-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  
+  .marquee-container::before {
+    left: 0;
+    background: linear-gradient(to right, #111, transparent);
+  }
+  
+  .marquee-container::after {
+    right: 0;
+    background: linear-gradient(to left, #111, transparent);
+  }
+  
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 25s linear infinite;
+  }
+  
+  /* Pause animation on hover for better UX */
+  .marquee-container:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 3rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+  
+  .marquee-item:hover {
+    transform: scale(1.1);
+  }
+  
+  .marquee-item svg {
+    font-size: 2.5rem;
+  }
+  
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      /* Move exactly half the width (one full set of items) */
+      transform: translateX(-50%); 
+    }
+  }

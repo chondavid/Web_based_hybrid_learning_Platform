@@ -1,6 +1,9 @@
 import HeroSection
 from "../../components/home/HeroSection"
 
+import AutoScroll
+from "../../components/home/AutoScroll"
+
 // import StatsSection
 // from "../../components/home/StatsSection"
 
@@ -12,13 +15,10 @@ export default function Home() {
   return (
 
     <div>
-
       <HeroSection />
-
+      <AutoScroll/>
       {/* <StatsSection /> */}
       <FeaturedCourses />
-
-      {/* <Courses /> */}
     </div>
   )
 }

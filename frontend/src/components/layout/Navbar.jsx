@@ -1,7 +1,7 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate,NavLink  } from "react-router-dom";
 
 import { useEffect, useState } from "react";
-import { FaSignOutAlt } from "react-icons/fa";
+import { FaAccusoft, FaAdjust, FaCircle, FaGgCircle, FaSignOutAlt } from "react-icons/fa";
 import {
     FaHome,
     FaBookOpen,
@@ -10,7 +10,6 @@ import {
     FaBell,
     FaUser,
     FaVideo,
-    FaMobileAlt 
 } from "react-icons/fa";
 
 import { motion } from "framer-motion";
@@ -225,7 +224,7 @@ export default function Navbar() {
                                 "
                             >
 
-                                DCS Learn
+                                DRC Learn
 
                             </h1>
 
@@ -264,32 +263,57 @@ export default function Navbar() {
                     }}
                 >
 
-                    <Link
-                        to="/"
+                <NavLink
+                    to="/"
 
-                        className="
-                            flex
-                            items-center
-                            gap-2
-                            px-5
-                            h-12
-                            rounded-2xl
-                            bg-blue-50
-                            text-blue-600
-                            font-bold
-                            whitespace-nowrap
-                        "
-                    >
+                    className={({ isActive }) =>
 
-                        <FaHome size={15} />
+                        `
+                        flex
+                        items-center
+                        gap-2
+                        px-5
+                        h-12
+                        rounded-2xl
+                        font-bold
+                        whitespace-nowrap
+                        transition-all
+                        duration-300
 
-                        <span>
-                            ទំព័រដើម
-                        </span>
+                        ${
 
-                    </Link>
+                            isActive
 
-                                </motion.div>
+                                ?
+
+                                `
+                                bg-blue-100
+                                text-blue-600
+                                shadow-sm
+                                `
+
+                                :
+
+                                `
+                                text-gray-700
+                                hover:bg-gray-50
+                                hover:text-blue-600
+                                `
+                        }
+                        `
+                    }
+                >
+
+                    <FaHome size={15} />
+
+                    <span>
+                        ទំព័រដើម
+                    </span>
+                    
+
+                </NavLink>
+
+                </motion.div>
 
                 <motion.div
                     whileHover={{
@@ -297,33 +321,53 @@ export default function Navbar() {
                     }}
                 >
 
-                    <Link
+                    <NavLink
                         to="/courses"
 
-                        className="
+                        className={({ isActive }) =>
+
+                            `
                             flex
                             items-center
                             gap-2
                             px-5
                             h-12
                             rounded-2xl
-                            text-gray-700
+                            font-bold
                             hover:bg-gray-50
                             hover:text-blue-600
-                            font-semibold
-                            transition
                             whitespace-nowrap
-                        "
+                            transition-all
+                            duration-300
+
+
+                            ${
+
+                                isActive
+
+                                    ?
+
+                                    `
+                                    bg-blue-100
+                                    text-blue-600
+                                    `
+
+                                    :
+
+                                    `
+                                    text-gray-700
+                                    hover:bg-gray-50
+                                    `
+                            }
+                            `
+                        }
                     >
 
                         <FaVideo size={15} />
 
-                        <span>
-                            វគ្គសិក្សា
-                        </span>
+                        វគ្គសិក្សា
 
-                    </Link>
-
+                    </NavLink>
                 </motion.div>
                         {/* COURSES */}
                         <motion.div
@@ -332,33 +376,101 @@ export default function Navbar() {
                             }}
                         >
 
-                            <Link
-                                to="/courses"
+                    ​   <NavLink
+                        to="/book"
 
-                                className="
-                                    flex
-                                    items-center
-                                    gap-2
-                                    px-5
-                                    h-12
-                                    rounded-2xl
+                        className={({ isActive }) =>
+
+                            `
+                            flex
+                            items-center
+                            gap-2
+                            px-5
+                            h-12
+                            rounded-2xl
+                            font-bold
+                            hover:bg-gray-50
+                            hover:text-blue-600
+                            whitespace-nowrap
+                            transition-all
+                            duration-300
+                            ${
+
+                                isActive
+
+                                    ?
+
+                                    `
+                                    bg-blue-100
+                                    text-blue-600
+                                    `
+
+                                    :
+
+                                    `
+                                    text-gray-700
+                                    hover:b-gray-50
+                                    `
+                            }
+                            `
+                        }
+                    >
+
+                        <FaBookOpen size={15} />
+
+                        សៀវភៅ
+
+                        </NavLink>
+
+                    </motion.div>
+
+                    {/* Category*/}
+                    <NavLink
+                        to="/category"
+
+                        className={({ isActive }) =>
+
+                            `
+                            flex
+                            items-center
+                            gap-2
+                            px-5
+                            h-12
+                            rounded-2xl
+                            font-bold
+                            hover:bg-gray-50
+                            hover:text-blue-600
+                            whitespace-nowrap
+                            transition-all
+                            duration-300
+
+                            ${
+
+                                isActive
+
+                                    ?
+
+                                    `
+                                    bg-blue-100
+                                    text-blue-600
+                                    `
+
+                                    :
+
+                                    `
                                     text-gray-700
                                     hover:bg-gray-50
-                                    hover:text-blue-600
-                                    font-semibold
-                                    transition
-                                "
-                            >
+                                    `
+                            }
+                            `
+                        }
+                    >
 
-                                <FaBookOpen size={15} />
+                        <FaVideo size={15} />
 
-                                សៀវភៅ
+                        Category
 
-                            </Link>
-
-                        </motion.div>
-                        
-
+                    </NavLink>
                         {/* INSTRUCTORS */}
                         <motion.div
                             whileHover={{
@@ -366,11 +478,69 @@ export default function Navbar() {
                             }}
                         >
 
-                            <Link
-                                to="/instructors"
+                    <NavLink
+                        to="/instructor"
 
-                                className="
-                                    flex
+                        className={({ isActive }) =>
+
+                            `
+                            flex
+                            items-center
+                            gap-2
+                            px-5
+                            h-12
+                            rounded-2xl
+                            font-bold
+                            hover:bg-gray-50
+                            hover:text-blue-600
+                            whitespace-nowrap
+                            transition-all
+                            duration-300
+
+                            ${
+
+                                isActive
+
+                                    ?
+
+                                    `
+                                    bg-blue-100
+                                    text-blue-600
+                                    `
+
+                                    :
+
+                                    `
+                                    text-gray-700
+                                    hover:b-gray-50
+                                    `
+                            }
+                            `
+                        }
+                    >
+
+                        <FaUserGraduate size={15} />
+
+                        Instrcutor
+
+                    </NavLink>
+                    
+
+                        </motion.div>
+
+                    </nav>
+
+                </div>
+
+                
+                {/* About */}
+                {/* <NavLink
+                        to="/about"
+
+                        className={({ isActive }) =>
+
+                            `
+                            flex
                                     items-center
                                     gap-2
                                     px-5
@@ -381,20 +551,36 @@ export default function Navbar() {
                                     hover:text-blue-600
                                     font-semibold
                                     transition
-                                "
-                            >
 
-                                <FaUserGraduate size={15} />
+                            ${
 
-                                Instructors
+                                isActive
 
-                            </Link>
+                                    ?
 
-                        </motion.div>
+                                    `
+                                    bg-blue-100
+                                    text-blue-600
+                                    `
 
-                    </nav>
+                                    :
 
-                </div>
+                                    `
+                                    text-gray-700
+                                    hover:bg-gray-50
+                                    `
+                            }
+                            `
+                        }
+                    >
+
+                        <FaGgCircle size={15} />
+
+                        About
+
+                    </NavLink> */}
+
+                   
 
                 {/* RIGHT */}
                 <div
@@ -417,7 +603,7 @@ export default function Navbar() {
                             lg:flex
                             items-center
                             h-[56px]
-                            w-[370px]
+                            w-[220px]
                             bg-gray-50
                             rounded-2xl
                             px-5
@@ -599,101 +785,101 @@ export default function Navbar() {
                                         {/* LOGOUT */}
                                         <button
 
-onClick={handleLogout}
+                                        onClick={handleLogout}
 
-className="
-    w-full
-    flex
-    items-center
-    gap-3
-    px-5
-    py-4
-    hover:bg-red-50
-    transition
-    text-red-500
-    font-medium
-"
->
+                                        className="
+                                            w-full
+                                            flex
+                                            items-center
+                                            gap-3
+                                            px-5
+                                            py-4
+                                            hover:bg-red-50
+                                            transition
+                                            text-red-500
+                                            font-medium
+                                        "
+                                        >
 
-<FaSignOutAlt size={16} />
+                                    <FaSignOutAlt size={16} />
 
-Logout
+                Logout
 
-</button>
+                </button>
 
-                                    </div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                        ) : (
+
+                                            <div
+                                                className="
+                                                    flex
+                                                    items-center
+                                                    gap-4
+                                                "
+                                            >
+
+                                                {/* LOGIN */}
+                                                <Link
+                                                    to="/login"
+
+                                                    className="
+                                                        h-12
+                                                        px-7
+                                                        rounded-2xl
+                                                        border
+                                                        border-gray-200
+                                                        flex
+                                                        items-center
+                                                        justify-center
+                                                        font-semibold
+                                                        text-gray-700
+                                                        hover:bg-gray-50
+                                                        transition
+                                                    "
+                                                >
+
+                                                    Login
+
+                                                </Link>
+
+                                                {/* SIGNUP */}
+                                                <Link
+                                                    to="/register"
+
+                                                    className="
+                                                        h-12
+                                                        px-8
+                                                        rounded-2xl
+                                                        bg-gradient-to-r
+                                                        from-blue-600
+                                                        to-blue-700
+                                                        text-white
+                                                        font-bold
+                                                        flex
+                                                        shrink-0
+                                                        items-center
+                                                        justify-center
+                                                        shadow-[0_15px_40px_rgba(37,99,235,0.25)]
+                                                    "
+                                                >
+
+                                                    ចុះឈ្មោះ
+
+                                                </Link>
+
+                                            </div>
+                                        )
+                                    }
 
                                 </div>
 
                             </div>
 
-                        ) : (
-
-                            <div
-                                className="
-                                    flex
-                                    items-center
-                                    gap-4
-                                "
-                            >
-
-                                {/* LOGIN */}
-                                <Link
-                                    to="/login"
-
-                                    className="
-                                        h-12
-                                        px-7
-                                        rounded-2xl
-                                        border
-                                        border-gray-200
-                                        flex
-                                        items-center
-                                        justify-center
-                                        font-semibold
-                                        text-gray-700
-                                        hover:bg-gray-50
-                                        transition
-                                    "
-                                >
-
-                                    Login
-
-                                </Link>
-
-                                {/* SIGNUP */}
-                                <Link
-                                    to="/register"
-
-                                    className="
-                                        h-12
-                                        px-8
-                                        rounded-2xl
-                                        bg-gradient-to-r
-                                        from-blue-600
-                                        to-blue-700
-                                        text-white
-                                        font-bold
-                                        flex
-                                        shrink-0
-                                        items-center
-                                        justify-center
-                                        shadow-[0_15px_40px_rgba(37,99,235,0.25)]
-                                    "
-                                >
-
-                                    ចុះឈ្មោះ
-
-                                </Link>
-
-                            </div>
-                        )
-                    }
-
-                </div>
-
-            </div>
-
-        </motion.header>
-    );
+                </motion.header>
+            );
 }
