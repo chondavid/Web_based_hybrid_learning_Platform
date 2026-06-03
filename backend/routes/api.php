@@ -5,21 +5,63 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use App\Models\Course;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\Api\InstructorController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminCourseController;
 use App\Http\Controllers\Instructor\CourseController;
 use App\Http\Controllers\Instructor\LessonController;
 use App\Http\Controllers\Api\ForgotPasswordController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Auth\GoogleController;
 
 /*
 |--------------------------------------------------------------------------
 | AUTH ROUTES
 |--------------------------------------------------------------------------
 */
-
-Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/register', [AuthController::class, 'register']);
+
+#
+Route::get(
+
+    '/auth/google',
+
+    [GoogleController::class, 'redirect']
+);
+
+Route::get(
+
+    '/auth/google/callback',
+
+    [GoogleController::class, 'callback']
+);
+
+Route::get('/test-ssl', function () {
+    return [
+        'curl.cainfo' => ini_get('curl.cainfo'),
+        'openssl.cafile' => ini_get('openssl.cafile'),
+    ];
+});
+# my Ernrollments
+Route::middleware('auth:sanctum')
+
+    ->get(
+
+        '/my-enrollments',
+
+        function () {
+
+            return \App\Models\Enrollment::where(
+
+                'user_id',
+
+                auth()->id()
+
+            )->get();
+        }
+    );
 
 # Forgot Password
 Route::post(
@@ -53,19 +95,42 @@ Route::middleware('auth:sanctum')->post(
     }
 );
 
-/*
-|--------------------------------------------------------------------------
-| AUTH USER
-|--------------------------------------------------------------------------
-*/
+Route::middleware('auth:sanctum')
 
-Route::middleware('auth:sanctum')->get(
-    '/me',
-    function (Request $request) {
-        return $request->user();
-    }
-);
+    ->group(function () {
 
+        Route::get(
+
+            '/me',
+
+            [ProfileController::class,
+            'me']
+        );
+
+        Route::put(
+
+            '/profile',
+
+            [ProfileController::class,
+            'update']
+        );
+
+        Route::post(
+
+            '/profile/avatar',
+
+            [ProfileController::class,
+            'uploadAvatar']
+        );
+
+        Route::put(
+
+            '/profile/password',
+
+            [ProfileController::class,
+            'changePassword']
+        );
+    });
 /*
 |--------------------------------------------------------------------------
 | PUBLIC COURSES
@@ -89,10 +154,14 @@ Route::get(
 |--------------------------------------------------------------------------
 */
 
-Route::middleware('auth:sanctum')->post(
-    '/courses/{course}/enroll',
-    [CourseController::class, 'enroll']
-);
+Route::middleware('auth:sanctum')
+
+    ->post(
+
+        '/enroll/{courseId}',
+
+        [EnrollmentController::class, 'enroll']
+    );
 
 /*
 |--------------------------------------------------------------------------
@@ -144,11 +213,8 @@ Route::middleware('auth:sanctum')
             [CourseController::class, 'myCourses']
         );
 
-
-        Route::put(
-            '/courses/{id}',
-            [CourseController::class, 'update']
-        );
+        #   
+        Route::put('/courses/{id}', [CourseController::class, 'update']);
         
         /*
         |--------------------------------------------------------------------------
@@ -156,10 +222,7 @@ Route::middleware('auth:sanctum')
         |--------------------------------------------------------------------------
         */
 
-        Route::post(
-            '/courses/{course}/lessons',
-            [LessonController::class, 'store']
-        );
+       
 
         Route::get(
             '/lessons/{id}',
@@ -171,7 +234,7 @@ Route::middleware('auth:sanctum')
             [LessonController::class, 'myLessons']
         );
     });
-
+    
     Route::get(
         '/approved-courses',
         function () {
@@ -191,9 +254,8 @@ Route::middleware('auth:sanctum')
 
     Route::middleware('auth:sanctum')->group(function () {
 
-    
-
-    Route::put(
+  
+        Route::put(
         '/lessons/{id}',
         [LessonController::class, 'update']
     );
@@ -253,6 +315,39 @@ Route::middleware([
         [AdminCourseController::class, 'approve']
     );
 
+    Route::delete('/users/{id}', [AdminController::class, 'destroy'])
+        ->name('destroy');
 
     
-});
+        Route::get(
+            '/courses/{id}',
+            [CourseController::class, 'show']
+        );
+    
+    });
+
+    Route::get(
+
+        '/courses/{id}',
+    
+        [CourseController::class, 'show']
+    );
+
+    Route::middleware('auth:sanctum')
+
+    ->group(function () {
+
+        /*
+        |--------------------------------------------------------------------------
+        | ADD LESSON
+        |--------------------------------------------------------------------------
+        */
+
+        Route::post(
+
+            '/courses/{course}/lessons',
+
+            [LessonController::class, 'store']
+        );
+    });
+

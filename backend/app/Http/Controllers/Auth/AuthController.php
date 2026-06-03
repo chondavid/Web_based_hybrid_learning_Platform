@@ -59,14 +59,6 @@ class AuthController extends Controller
 
             $user = Auth::user();
 
-            // CHECK EMAIL VERIFIED
-            if (!$user->hasVerifiedEmail()) {
-
-                return response()->json([
-                    'message' => 'Please verify your email first'
-                ], 403);
-            }
-
             // CREATE TOKEN
             $token = $user
                 ->createToken('auth_token')

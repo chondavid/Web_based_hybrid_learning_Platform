@@ -9,6 +9,7 @@ use App\Models\Course;
 
 class AdminController extends Controller
 {
+    
     public function dashboard()
     {
         $users = User::count();
@@ -133,4 +134,16 @@ class AdminController extends Controller
         return back()->with('success', 'User status updated.');
     }
     
-}
+
+
+    public function destroy($id)
+    {
+        $user = User::findOrFail($id);
+
+        $user->delete();
+
+        return view('admin.users');
+    }
+
+    
+};

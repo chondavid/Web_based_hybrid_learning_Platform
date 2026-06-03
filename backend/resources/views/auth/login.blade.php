@@ -136,7 +136,7 @@
             <i class="ti ti-school text-white text-lg"></i>
         </div>
         <div>
-            <p class="text-sm font-medium text-gray-800 leading-none">EduAdmin</p>
+            <p class="text-sm font-medium text-gray-800 leading-none">Admin</p>
             <p class="text-xs text-gray-400 leading-none mt-0.5">Management Portal</p>
         </div>
     </div>

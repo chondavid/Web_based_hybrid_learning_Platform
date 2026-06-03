@@ -2,50 +2,76 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Enrollment;
-use App\Models\Course;
+
+use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
 {
+
+    /*
+    |--------------------------------------------------------------------------
+    | ENROLL COURSE
+    |--------------------------------------------------------------------------
+    */
+
     public function enroll($courseId)
     {
+
         $user = auth()->user();
 
-        // ❌ Only student
-        if ($user->role !== 'student') {
-            return response()->json([
-                'message' => 'Only students can enroll'
-            ], 403);
-        }
+        /*
+        |--------------------------------------------------------------------------
+        | CHECK ALREADY ENROLLED
+        |--------------------------------------------------------------------------
+        */
 
-        // ❌ Course not found
-        $course = Course::find($courseId);
-        if (!$course) {
-            return response()->json([
-                'message' => 'Course not found'
-            ], 404);
-        }
+        $exists = Enrollment::where(
 
-        // ❌ Prevent duplicate
-        $exists = Enrollment::where('user_id', $user->id)
-            ->where('course_id', $courseId)
-            ->exists();
+            'user_id',
+            $user->id
+
+        )
+
+        ->where(
+
+            'course_id',
+            $courseId
+
+        )
+
+        ->exists();
 
         if ($exists) {
+
             return response()->json([
-                'message' => 'Already enrolled'
+
+                'message'
+                    => 'Already enrolled'
+
             ], 400);
         }
 
-        // ✅ Create enrollment
+        /*
+        |--------------------------------------------------------------------------
+        | CREATE ENROLLMENT
+        |--------------------------------------------------------------------------
+        */
+
         Enrollment::create([
-            'user_id' => $user->id,
-            'course_id' => $courseId
+
+            'user_id'
+                => $user->id,
+
+            'course_id'
+                => $courseId
         ]);
 
         return response()->json([
-            'message' => 'Enrolled successfully'
+
+            'message'
+                => 'Enroll success'
+
         ]);
     }
 }

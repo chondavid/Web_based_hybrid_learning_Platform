@@ -124,4 +124,5 @@ Route::middleware(['auth'])->prefix('instructor')->group(function () {
             '/admin/course-requests',
             [AdminCourseController::class, 'pending']
         )->name('admin.courses.pending');
+    
 });

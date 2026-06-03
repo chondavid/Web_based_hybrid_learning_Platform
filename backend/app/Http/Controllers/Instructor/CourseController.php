@@ -91,32 +91,53 @@ class CourseController extends Controller
         ]);
     }
 
-    public function show($id)
-    {
-        $course = \App\Models\Course::find($id);
+//     public function show($id)
+//     {
+//         $course = \App\Models\Course::find($id);
 
-        if (!$course) {
-            return response()->json([
-                'message' => 'Course not found'
-            ], 404);
-        }
-//     $isEnrolled = \App\Models\Enrollment::where('user_id', auth()->id())
-//     ->where('course_id', $id)
-//     ->exists();
+//         if (!$course) {
+//             return response()->json([
+//                 'message' => 'Course not found'
+//             ], 404);
+//         }
+// //     $isEnrolled = \App\Models\Enrollment::where('user_id', auth()->id())
+// //     ->where('course_id', $id)
+// //     ->exists();
 
-// if (!$isEnrolled) {
+// // if (!$isEnrolled) {
+// //     return response()->json([
+// //         'message' => 'You must enroll first'
+// //     ], 403);
+// // }
+//     $lessons = \App\Models\Lesson::where('course_id', $id)
+//         ->orderBy('order')
+//         ->get();
+
 //     return response()->json([
-//         'message' => 'You must enroll first'
-//     ], 403);
+//         'course' => $course,
+//         'lessons' => $lessons
+//     ]);
 // }
-    $lessons = \App\Models\Lesson::where('course_id', $id)
-        ->orderBy('order')
-        ->get();
 
-    return response()->json([
-        'course' => $course,
-        'lessons' => $lessons
-    ]);
+public function show($id)
+{
+    $course = Course::with('lessons')
+
+        ->find($id);
+
+    if (!$course) {
+
+        return response()->json([
+
+            'message'
+                => 'Course not found'
+
+        ], 404);
+    }
+
+    return response()->json(
+        $course
+    );
 }
         public function enroll($courseId)
         {
@@ -221,100 +242,96 @@ class CourseController extends Controller
             ]);
         }
         
-        public function update(
-            Request $request,
-            $id
-        ) {
-        
-            /*
-            |--------------------------------------------------------------------------
-            | FIND COURSE
-            |--------------------------------------------------------------------------
-            */
-        
-            $course = Course::findOrFail($id);
-        
-            /*
-            |--------------------------------------------------------------------------
-            | VALIDATION
-            |--------------------------------------------------------------------------
-            */
-        
-            $request->validate([
-        
-                'title' => 'sometimes|string',
-        
-                'description' => 'sometimes|string',
-        
-                'category' => 'sometimes|string',
-        
-                'level' => 'sometimes|string',
-        
-                'price' => 'sometimes|numeric',
-        
-                'is_free' => 'sometimes|boolean',
-        
-                'thumbnail' => 'sometimes|image'                
-            ]);
-        
-            /*
-            |--------------------------------------------------------------------------
-            | UPDATE IMAGE
-            |--------------------------------------------------------------------------
-            */
-        
-            if ($request->hasFile('thumbnail')) {
-        
-                $thumbnail = $request
-                    ->file('thumbnail')
-                    ->store(
-                        'courses',
-                        'public'
-                    );
-        
-                $course->thumbnail =
-                    $thumbnail;
-            }
-        
-            /*
-            |--------------------------------------------------------------------------
-            | UPDATE ONLY SENT DATA
-            |--------------------------------------------------------------------------
-            */
-        
-            $course->update(
-        
-                $request->only([
-        
-                    'title',
-        
-                    'description',
-        
-                    'category',
-        
-                    'level',
-        
-                    'price',
-        
-                    'is_free',
+        public function update(Request $request, $id)
+    {
+        /*
+        |--------------------------------------------------------------------------
+        | FIND COURSE
+        |--------------------------------------------------------------------------
+        */
 
-                ])
-            );
-        
-            /*
-            |--------------------------------------------------------------------------
-            | SAVE
-            |--------------------------------------------------------------------------
-            */
-        
-            $course->save();
-        
-            return response()->json([
-        
-                'message' =>
-                    'Course updated successfully',
-        
-                'course' => $course
-            ]);
+        $course = Course::findOrFail($id);
+
+        /*
+        |--------------------------------------------------------------------------
+        | VALIDATION
+        |--------------------------------------------------------------------------
+        */
+
+        $request->validate([
+
+            'title'       => 'sometimes|string',
+
+            'description' => 'sometimes|string',
+
+            'category'    => 'sometimes|string',
+
+            'level'       => 'sometimes|string',
+
+            'price'       => 'sometimes|numeric',
+
+            'is_free'     => 'sometimes|boolean',
+
+            'thumbnail'   => 'sometimes|image|mimes:jpg,jpeg,png|max:2048'
+        ]);
+
+        /*
+        |--------------------------------------------------------------------------
+        | UPDATE IMAGE
+        |--------------------------------------------------------------------------
+        */
+
+        if ($request->hasFile('thumbnail')) {
+
+            $thumbnail = $request
+                ->file('thumbnail')
+                ->store('courses', 'public');
+
+            $course->thumbnail = $thumbnail;
         }
+
+        /*
+        |--------------------------------------------------------------------------
+        | UPDATE DATA
+        |--------------------------------------------------------------------------
+        */
+
+        $course->fill([
+
+            'title'       => $request->title       ?? $course->title,
+
+            'description' => $request->description ?? $course->description,
+
+            'category'    => $request->category    ?? $course->category,
+
+            'level'       => $request->level       ?? $course->level,
+
+            'price'       => $request->price       ?? $course->price,
+
+            'is_free'     => $request->is_free     ?? $course->is_free,
+        ]);
+
+        /*
+        |--------------------------------------------------------------------------
+        | SAVE
+        |--------------------------------------------------------------------------
+        */
+
+        $course->save();
+
+        /*
+        |--------------------------------------------------------------------------
+        | RESPONSE
+        |--------------------------------------------------------------------------
+        */
+
+        return response()->json([
+
+            'success' => true,
+
+            'message' => 'Course updated successfully',
+
+            'course'  => $course
+        ], 200);
+    }
 }

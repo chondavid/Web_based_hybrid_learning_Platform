@@ -74,7 +74,7 @@
     <table class="w-full text-left">
 
         <thead>
-            <tr class="border-b hover:gray">
+            <tr class="border-b hover:black">
                 <th class="p-3 dark:text-white font-medium">Name</th>
                 <th class="p-3 dark:text-white font-medium">Email</th>
                 <th class="p-3 dark:text-white font-medium">Role</th>
